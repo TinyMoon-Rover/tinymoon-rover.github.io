@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyMoon · Lunar rover localization</title>
+<meta name="description" content="TinyMoon explores efficient cross-view localization for lunar rovers on small onboard computers.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172e3b;background:#fafbf9;font:1.1rem/1.6 Inter,system-ui,sans-serif}header{background:#172e3b;color:white}header>div,main{max-width:67rem;margin:auto;padding:3rem clamp(1.2rem,5vw,4rem)}h1{font-size:clamp(3.5rem,9vw,6rem);letter-spacing:-.06em;line-height:1;margin:0 0 .25em}header p{margin:.5em 0}header .subtitle{font-size:clamp(1.25rem,3vw,1.9rem)}.authors{color:#cddedc}h2{font-size:1.55rem;margin:0 0 .3rem}section{margin-bottom:2rem}main p{max-width:68ch;margin:.4em 0}figure{margin:1.3rem 0}figure a{display:block;background:white;border:1px solid #d1dbdc}img{display:block;width:100%;height:auto}figcaption{font-size:.95rem;color:#465d65;margin-top:.6rem}
+</style>
+</head>
+<body>
+<header><div><h1>TinyMoon</h1><p class="subtitle">Efficient Cross-View Localization for Lunar Rovers</p><p class="authors">Andy Li · Gautier Bardi · Paris Myers</p></div></header>
+<main>
+<section><h2>How can a rover locate itself without GPS?</h2><p>TinyMoon matches terrain seen by a rover’s camera to an overhead lunar map. We study how small a model can be while retaining the features it needs to estimate the rover’s position on an onboard computer.</p></section>
+<section><h2>Inside the 758K-parameter model</h2><figure><a href="model-architecture.png" aria-label="Open full-size architecture diagram"><img src="model-architecture.png" alt="TinyMoon architecture with 757,992 parameters. A shared CNN encodes the rover and overhead images. A DPT decoder fuses four encoder features. Descriptor and reliability heads guide a search over 256 by 256 candidate positions."></a><figcaption>The model uses the same encoder weights for both views. It combines their features with depth, heading and a prior position estimate to find the best match on the overhead map.</figcaption></figure></section>
+<section><h2>Raspberry Pi 5 hardware test</h2><p>We ran three models on the CPU of an 8 GB Raspberry Pi 5. Each reproduced its saved laptop position estimates on two test pairs. The 758K model took 33.5 and 30.3 seconds on its repeat run, with a peak process memory of 1.40 GiB.</p></section>
+</main></body></html>
